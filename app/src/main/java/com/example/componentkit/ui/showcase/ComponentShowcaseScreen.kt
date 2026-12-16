@@ -1,6 +1,7 @@
 package com.example.componentkit.ui.showcase
 
 import android.os.Build
+import com.example.componentkit.ui.components.KitRatingBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,6 +37,7 @@ fun ComponentShowcaseScreen(
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
+    var rating by rememberSaveable { mutableStateOf(0) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
@@ -81,6 +83,12 @@ fun ComponentShowcaseScreen(
             ) {
                 Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
             }
+
+            KitRatingBar(
+                rating = rating, onRatingChange = {
+                    rating = it }
+            )
+            Text("Rating: $rating / 5", style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
